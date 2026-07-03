@@ -1,5 +1,7 @@
 param(
-  [string]$CodexHome = $(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" })
+  [string]$CodexHome = $(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }),
+  [switch]$RequireRuflo,
+  [switch]$RequireRepomix
 )
 
 $ErrorActionPreference = "Continue"
@@ -12,6 +14,20 @@ function Check {
   } else {
     Write-Host "[missing] $Message"
     $script:failed = $true
+  }
+}
+
+function OptionalCheck {
+  param([bool]$Ok, [string]$Message, [bool]$Required)
+  if ($Required) {
+    Check $Ok $Message
+    return
+  }
+
+  if ($Ok) {
+    Write-Host "[ok] $Message"
+  } else {
+    Write-Host "[optional] $Message"
   }
 }
 
@@ -38,8 +54,8 @@ Check ($null -ne $codex) "codex command is available"
 
 if ($codex) {
   $list = (& codex mcp list 2>$null) -join "`n"
-  Check ($list -match '(?m)^ruflo\s') "Ruflo MCP is registered"
-  Check ($list -match '(?m)^repomix\s') "Repomix MCP is registered"
+  OptionalCheck ($list -match '(?m)^ruflo\s') "Ruflo MCP is registered" $RequireRuflo
+  OptionalCheck ($list -match '(?m)^repomix\s') "Repomix MCP is registered" $RequireRepomix
 }
 
 $npx = Get-Command npx -ErrorAction SilentlyContinue
@@ -50,4 +66,3 @@ if ($failed) {
 }
 
 exit 0
-

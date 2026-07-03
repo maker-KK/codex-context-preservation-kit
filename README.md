@@ -44,11 +44,25 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\doctor.ps1
 ```
 
+Minimal setup without MCP helpers:
+
+```powershell
+.\scripts\install.ps1 -ApplyConfig -InstallAgents
+.\scripts\doctor.ps1
+```
+
 macOS or Linux:
 
 ```bash
 chmod +x scripts/install.sh scripts/doctor.sh
 ./scripts/install.sh --apply-config --install-agents --register-ruflo --register-repomix
+./scripts/doctor.sh
+```
+
+Minimal setup without MCP helpers:
+
+```bash
+./scripts/install.sh --apply-config --install-agents
 ./scripts/doctor.sh
 ```
 
@@ -78,14 +92,17 @@ They do not copy your existing `config.toml`, tokens, auth files, project trust 
 .
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── FALLBACK.md
 │   ├── INSTALL.md
+│   ├── KO.md
 │   ├── OMX.md
 │   ├── PUBLISHING.md
 │   └── SECURITY.md
 ├── examples/
 │   ├── AGENTS.context-preservation.md
 │   ├── codex-config.context.toml
-│   └── mcp-servers.json
+│   ├── mcp-servers.json
+│   └── SESSION_CHECKPOINT.md
 ├── scripts/
 │   ├── doctor.ps1
 │   ├── doctor.sh
@@ -99,11 +116,16 @@ They do not copy your existing `config.toml`, tokens, auth files, project trust 
 
 Use this pattern for long work:
 
-1. Start by searching Ruflo memory for relevant prior decisions.
+1. If Ruflo MCP is available, start by searching Ruflo memory for relevant prior decisions.
 2. Keep a small checkpoint when the task crosses a meaningful boundary.
-3. Store reusable decisions, commands, results, and gotchas in Ruflo memory.
-4. After context compaction or resume, compare the summary against the newest user request before continuing.
-5. Before final response, verify the actual state with current tool results.
+3. If Ruflo MCP is available, store reusable decisions, commands, results, and gotchas in Ruflo memory.
+4. If Ruflo is not available, keep the same information in conversation checkpoints, `SESSION_CHECKPOINT.md`, commits, or PR descriptions.
+5. After context compaction or resume, compare the summary against the newest user request before continuing.
+6. Before final response, verify the actual state with current tool results.
+
+## Ruflo Fallback
+
+Ruflo is the preferred memory layer, not a hard dependency. Without Ruflo, this kit falls back to explicit checkpointing and local project artifacts. See `docs/FALLBACK.md`.
 
 ## Related Projects
 

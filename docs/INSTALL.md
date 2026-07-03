@@ -18,6 +18,13 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\doctor.ps1
 ```
 
+Minimal setup without Ruflo or Repomix:
+
+```powershell
+.\scripts\install.ps1 -ApplyConfig -InstallAgents
+.\scripts\doctor.ps1
+```
+
 Use a custom Codex home:
 
 ```powershell
@@ -43,6 +50,13 @@ From the repository root:
 ```bash
 chmod +x scripts/install.sh scripts/doctor.sh
 ./scripts/install.sh --apply-config --install-agents --register-ruflo --register-repomix
+./scripts/doctor.sh
+```
+
+Minimal setup without Ruflo or Repomix:
+
+```bash
+./scripts/install.sh --apply-config --install-agents
 ./scripts/doctor.sh
 ```
 
@@ -82,5 +96,14 @@ codex mcp add ruflo -- npx -y ruflo@latest mcp start
 codex mcp add repomix -- npx -y repomix --mcp
 ```
 
-Restart Codex after global config changes.
+Doctor treats Ruflo and Repomix as optional by default. To require them:
 
+```powershell
+.\scripts\doctor.ps1 -RequireRuflo -RequireRepomix
+```
+
+```bash
+./scripts/doctor.sh --require-ruflo --require-repomix
+```
+
+Restart Codex after global config changes.
