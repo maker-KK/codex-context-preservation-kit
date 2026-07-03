@@ -6,6 +6,7 @@ APPLY_CONFIG=false
 INSTALL_AGENTS=false
 REGISTER_RUFLO=false
 REGISTER_REPOMIX=false
+INSTALL_RUFLO_GLOBAL=false
 INSTALL_REPOMIX_GLOBAL=false
 DRY_RUN=false
 
@@ -19,6 +20,7 @@ Options:
   --install-agents               Append context-preservation AGENTS.md section
   --register-ruflo               Register Ruflo MCP with Codex
   --register-repomix             Register Repomix MCP with Codex
+  --install-ruflo-global         Run npm install -g ruflo@latest
   --install-repomix-global       Run npm install -g repomix@latest
   --dry-run                      Print actions without writing
   -h, --help                     Show help
@@ -47,6 +49,10 @@ while [ "$#" -gt 0 ]; do
       REGISTER_REPOMIX=true
       shift
       ;;
+    --install-ruflo-global)
+      INSTALL_RUFLO_GLOBAL=true
+      shift
+      ;;
     --install-repomix-global)
       INSTALL_REPOMIX_GLOBAL=true
       shift
@@ -67,7 +73,7 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-if ! $APPLY_CONFIG && ! $INSTALL_AGENTS && ! $REGISTER_RUFLO && ! $REGISTER_REPOMIX && ! $INSTALL_REPOMIX_GLOBAL; then
+if ! $APPLY_CONFIG && ! $INSTALL_AGENTS && ! $REGISTER_RUFLO && ! $REGISTER_REPOMIX && ! $INSTALL_RUFLO_GLOBAL && ! $INSTALL_REPOMIX_GLOBAL; then
   echo "No action selected."
   usage
   exit 0
@@ -179,6 +185,13 @@ echo "Using Codex home: $CODEX_HOME_DIR"
 
 $APPLY_CONFIG && apply_config
 $INSTALL_AGENTS && install_agents
+$INSTALL_RUFLO_GLOBAL && {
+  if $DRY_RUN; then
+    echo "Would run: npm install -g ruflo@latest"
+  else
+    npm install -g ruflo@latest
+  fi
+}
 $INSTALL_REPOMIX_GLOBAL && {
   if $DRY_RUN; then
     echo "Would run: npm install -g repomix@latest"
@@ -190,4 +203,3 @@ $REGISTER_RUFLO && ensure_mcp ruflo npx -y ruflo@latest mcp start
 $REGISTER_REPOMIX && ensure_mcp repomix npx -y repomix --mcp
 
 echo "Done"
-

@@ -8,6 +8,8 @@
 
 Ruflo and Repomix are launched through `npx` by default, so global npm installation is optional.
 
+The recommended setup includes Ruflo MCP because Ruflo memory is the primary cross-session recall path for this kit.
+
 ## Windows
 
 From the repository root:
@@ -41,6 +43,18 @@ Optional global Repomix CLI:
 
 ```powershell
 .\scripts\install.ps1 -InstallRepomixGlobal
+```
+
+Optional global Ruflo CLI:
+
+```powershell
+.\scripts\install.ps1 -InstallRufloGlobal
+```
+
+Initialize Ruflo memory in the workspace where you want memory to persist:
+
+```powershell
+npx -y ruflo@latest memory init
 ```
 
 ## macOS and Linux
@@ -78,6 +92,18 @@ Optional global Repomix CLI:
 ./scripts/install.sh --install-repomix-global
 ```
 
+Optional global Ruflo CLI:
+
+```bash
+./scripts/install.sh --install-ruflo-global
+```
+
+Initialize Ruflo memory in the workspace where you want memory to persist:
+
+```bash
+npx -y ruflo@latest memory init
+```
+
 ## Manual Install
 
 Add this to `~/.codex/config.toml`:
@@ -105,5 +131,19 @@ Doctor treats Ruflo and Repomix as optional by default. To require them:
 ```bash
 ./scripts/doctor.sh --require-ruflo --require-repomix
 ```
+
+To run an optional Ruflo memory store/search smoke test:
+
+```powershell
+.\scripts\doctor.ps1 -SmokeRufloMemory
+```
+
+```bash
+./scripts/doctor.sh --smoke-ruflo-memory
+```
+
+If the smoke test reports that the database is not initialized, run `npx -y ruflo@latest memory init` in the workspace where Ruflo memory should live, then rerun the doctor.
+
+Use this with `-RequireRufloMemory` or `--require-ruflo-memory` when memory persistence is a release gate.
 
 Restart Codex after global config changes.

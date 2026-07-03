@@ -14,7 +14,7 @@ Ruflo is the preferred memory layer for this kit, but it is not required.
 
 ## Fallback Order
 
-When Ruflo MCP is missing, unavailable, or unhealthy:
+When Ruflo MCP is missing, unavailable, unhealthy, or fails the optional memory smoke test:
 
 1. Continue the task instead of stopping.
 2. Write a short checkpoint in the conversation.
@@ -44,4 +44,3 @@ Use this structure:
 ## Important Limitation
 
 Without Ruflo, there is no semantic memory lookup across sessions. The fallback is reliable because it is explicit and inspectable, but it depends on the agent writing useful checkpoints.
-

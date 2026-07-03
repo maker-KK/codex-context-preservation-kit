@@ -4,6 +4,7 @@ param(
   [switch]$InstallAgents,
   [switch]$RegisterRuflo,
   [switch]$RegisterRepomix,
+  [switch]$InstallRufloGlobal,
   [switch]$InstallRepomixGlobal,
   [switch]$DryRun
 )
@@ -143,7 +144,7 @@ function Ensure-McpServer {
   }
 }
 
-if (!$ApplyConfig -and !$InstallAgents -and !$RegisterRuflo -and !$RegisterRepomix -and !$InstallRepomixGlobal) {
+if (!$ApplyConfig -and !$InstallAgents -and !$RegisterRuflo -and !$RegisterRepomix -and !$InstallRufloGlobal -and !$InstallRepomixGlobal) {
   Write-Host "No action selected."
   Write-Host "Example: .\scripts\install.ps1 -ApplyConfig -InstallAgents -RegisterRuflo -RegisterRepomix"
   exit 0
@@ -157,6 +158,14 @@ if ($ApplyConfig) {
 
 if ($InstallAgents) {
   Install-AgentsSection -CodexHomePath $CodexHome
+}
+
+if ($InstallRufloGlobal) {
+  if ($DryRun) {
+    Write-Host "Would run: npm install -g ruflo@latest"
+  } else {
+    & npm install -g ruflo@latest
+  }
 }
 
 if ($InstallRepomixGlobal) {

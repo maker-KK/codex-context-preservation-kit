@@ -45,6 +45,8 @@ chmod +x scripts/install.sh scripts/doctor.sh
 - AGENTS 규칙과 Ruflo 메모리로 압축 후 이어가기 품질을 높입니다.
 - Ruflo가 없는 환경에서는 명시적인 체크포인트 파일과 Git 기록으로 대체합니다.
 
+Ruflo memory는 이 키트의 기본 권장 경로입니다. 단, 이 repo는 Ruflo 코드를 포함하거나 재배포하지 않고 `npx`/`npm` 설치 명령으로 연결합니다. Ruflo memory는 사용할 작업공간에서 `npx -y ruflo@latest memory init`로 초기화한 뒤 doctor smoke test를 돌리는 방식이 안전합니다. 관련 고지는 `THIRD_PARTY_NOTICES.md`에 정리되어 있습니다.
+
 개인 `~/.codex/config.toml`, `auth.json`, 토큰, MCP 인증값, 세션 로그는 절대 그대로 공개 repo에 올리지 마십시오.
 
 자세한 fallback 흐름은 `docs/FALLBACK.md`를 보십시오.

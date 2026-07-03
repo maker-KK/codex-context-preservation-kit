@@ -8,9 +8,9 @@ This repository packages three ideas:
   - `model_context_window = 250000`
   - `model_auto_compact_token_limit = 200000`
 - Add an `AGENTS.md` workflow that tells Codex to create checkpoints, compare resumed work against the latest user request, and store reusable decisions in Ruflo memory.
-- Register optional MCP helpers:
-  - Ruflo for memory and orchestration.
-  - Repomix for packing repositories into AI-readable context.
+- Register MCP helpers:
+  - Ruflo as the recommended memory and orchestration layer.
+  - Repomix as an optional repository-packing helper.
 
 This is not an official OpenAI, Ruflo, Repomix, or Oh My Codex project.
 
@@ -82,6 +82,7 @@ The scripts can:
 - Add or replace only the two context settings.
 - Append the context-preservation section to `AGENTS.md` if it is not already present.
 - Register Ruflo MCP with `codex mcp add ruflo -- npx -y ruflo@latest mcp start`.
+- Optionally install the global Ruflo CLI with `npm install -g ruflo@latest`.
 - Register Repomix MCP with `codex mcp add repomix -- npx -y repomix --mcp`.
 
 They do not copy your existing `config.toml`, tokens, auth files, project trust list, desktop settings, or private MCP credentials into this repository.
@@ -97,6 +98,7 @@ They do not copy your existing `config.toml`, tokens, auth files, project trust 
 │   ├── KO.md
 │   ├── OMX.md
 │   ├── PUBLISHING.md
+│   ├── RUFLO_MEMORY.md
 │   └── SECURITY.md
 ├── examples/
 │   ├── AGENTS.context-preservation.md
@@ -109,8 +111,27 @@ They do not copy your existing `config.toml`, tokens, auth files, project trust 
 │   ├── install.ps1
 │   ├── install.sh
 │   └── check-public.ps1
-└── README.md
+├── README.md
+└── THIRD_PARTY_NOTICES.md
 ```
+
+## Ruflo Memory
+
+Ruflo is the default recommended memory path for this kit. The install scripts register Ruflo through `npx` by default, which means this repository does not vendor, copy, or redistribute Ruflo code.
+
+For strict environments, initialize memory in the workspace you want to verify, then run the doctor with Ruflo required and a memory smoke test:
+
+```powershell
+npx -y ruflo@latest memory init
+.\scripts\doctor.ps1 -RequireRuflo -SmokeRufloMemory
+```
+
+```bash
+npx -y ruflo@latest memory init
+./scripts/doctor.sh --require-ruflo --smoke-ruflo-memory
+```
+
+See `docs/RUFLO_MEMORY.md` and `THIRD_PARTY_NOTICES.md`.
 
 ## Core Workflow
 

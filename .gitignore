@@ -20,6 +20,18 @@ logs/
 *.sqlite-shm
 *.sqlite-wal
 
+# Ruflo, Claude Flow, and local agent memory state
+.swarm/
+.claude-flow/
+.claude/
+.agents/
+.fablize-gpt-5-5-xhigh/
+ruvector.db
+memory.db
+*.db
+*.db-shm
+*.db-wal
+
 # Node and package manager output
 node_modules/
 npm-debug.log*
@@ -30,4 +42,3 @@ pnpm-debug.log*
 # Script backups
 *.bak
 *.backup
-

@@ -12,6 +12,7 @@ In particular, never commit:
 - local project trust lists
 - runtime paths containing user names or machine-specific details
 - session logs, memory databases, or browser state
+- Ruflo or Claude Flow runtime state such as `.swarm/`, `.claude-flow/`, `.claude/`, `.agents/`, `ruvector.db`, or `memory.db`
 
 Use the examples in this repository as templates only.
 
@@ -37,4 +38,3 @@ The safest public shape is:
 - install scripts,
 - doctor scripts,
 - no real `~/.codex` files.
-
