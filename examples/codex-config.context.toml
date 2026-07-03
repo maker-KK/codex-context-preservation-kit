@@ -1,0 +1,6 @@
+# Add these keys to ~/.codex/config.toml.
+# They are safe to review and easy to remove.
+
+model_context_window = 250000
+model_auto_compact_token_limit = 200000
+
